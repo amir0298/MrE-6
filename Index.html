@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftCart - E-Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Truncate lines for product titles */
+        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        /* Hide scrollbar for category buttons container */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" id="logoBtn">
+                    <span class="text-2xl font-bold text-indigo-600">SwiftCart</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <button class="text-gray-900 hover:text-indigo-600 font-medium transition" id="navHome">Home</button>
+                    <button class="text-gray-500 hover:text-indigo-600 font-medium transition" id="navProducts">Products</button>
+                    <button class="text-gray-500 hover:text-indigo-600 font-medium transition" id="navAbout">About</button>
+                    <button class="text-gray-500 hover:text-indigo-600 font-medium transition" id="navContact">Contact</button>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="cartBtn" class="relative p-2 text-gray-600 hover:text-indigo-600 transition">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                        <span id="cartCount" class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-indigo-600 rounded-full">0</span>
+                    </button>
+                    
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-600 hover:text-indigo-600 focus:outline-none transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-md absolute w-full left-0 z-30">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <button class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-indigo-600 bg-indigo-50 transition" id="mobileNavHome">Home</button>
+                <button class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 transition" id="mobileNavProducts">Products</button>
+                <button class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 transition" id="mobileNavAbout">About</button>
+                <button class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 transition" id="mobileNavContact">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="mainContent">
+        <div id="homeView">
+            <div class="relative bg-gray-900 h-[400px] md:h-[500px]">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop" alt="Hero Background" class="absolute inset-0 w-full h-full object-cover opacity-50">
+                <div class="absolute inset-0 flex flex-col justify-center items-start p-8 md:p-24 max-w-7xl mx-auto">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Best Collection For You</h1>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-lg">Discover the latest trends in fashion, electronics, and more. Shop with confidence and style at SwiftCart.</p>
+                    <button id="shopNowBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-md transition duration-300">Shop Now</button>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Why Choose Us</h2>
+                    <p class="text-gray-500">We provide the best shopping experience with top-notch services.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center border border-gray-100">
+                        <div class="w-12 h-12 mx-auto bg-indigo-50 rounded-full flex items-center justify-center mb-4 text-indigo-600">
+                            <i class="fa-solid fa-truck-fast text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Fast Delivery</h3>
+                        <p class="text-gray-500 text-sm">Get your orders delivered to your doorstep quickly and efficiently.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center border border-gray-100">
+                        <div class="w-12 h-12 mx-auto bg-indigo-50 rounded-full flex items-center justify-center mb-4 text-indigo-600">
+                            <i class="fa-solid fa-headset text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">24/7 Support</h3>
+                        <p class="text-gray-500 text-sm">Our support team is available around the clock to assist you.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center border border-gray-100">
+                        <div class="w-12 h-12 mx-auto bg-indigo-50 rounded-full flex items-center justify-center mb-4 text-indigo-600">
+                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Secure Payment</h3>
+                        <p class="text-gray-500 text-sm">Experience safe and secure transactions with our encrypted payment systems.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center border border-gray-100">
+                        <div class="w-12 h-12 mx-auto bg-indigo-50 rounded-full flex items-center justify-center mb-4 text-indigo-600">
+                            <i class="fa-solid fa-rotate-left text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Easy Returns</h3>
+                        <p class="text-gray-500 text-sm">Not satisfied? Return your products easily within 30 days.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-8 mb-16">
+                <h2 class="text-2xl font-bold mb-8">Trending Now</h2>
+                <div id="trendingContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    </div>
+            </div>
+        </div>
+
+        <div id="productsView" class="hidden max-w-7xl mx-auto px-4 py-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Products</h2>
+            
+            <div class="flex justify-center mb-8">
+                <div id="categoryContainer" class="flex space-x-2 overflow-x-auto no-scrollbar pb-2">
+                    </div>
+            </div>
+
+            <div id="loadingSpinner" class="flex justify-center items-center py-20 hidden">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            </div>
+
+            <div id="productsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#1f2937] text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h3 class="text-2xl font-bold text-indigo-400 mb-4">SwiftCart</h3>
+                <p class="text-gray-400 text-sm">Your one-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and excellent support.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">QUICK LINKS</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">Home</a></li>
+                    <li><a href="#" class="hover:text-white">Products</a></li>
+                    <li><a href="#" class="hover:text-white">About</a></li>
+                    <li><a href="#" class="hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">SUPPORT</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">FAQ</a></li>
+                    <li><a href="#" class="hover:text-white">Shipping</a></li>
+                    <li><a href="#" class="hover:text-white">Returns</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">SUBSCRIBE TO OUR NEWSLETTER</h4>
+                <p class="text-gray-400 text-sm mb-4">The latest news, articles, and resources, sent to your inbox weekly.</p>
+                <form id="subscribeForm" class="flex">
+                    <input id="subscribeInput" type="email" required placeholder="Enter your email" class="px-4 py-2 w-full rounded-l-md text-gray-900 focus:outline-none">
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-r-md transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2026 SwiftCart, Inc. All rights reserved.</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+            <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl z-10">&times;</button>
+            <div id="modalContent" class="p-6 md:p-8 flex flex-col md:flex-row gap-8">
+                </div>
+        </div>
+    </div>
+
+    <div id="cartSidebar" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full shadow-xl flex flex-col transform translate-x-0 transition-transform duration-300">
+            <div class="p-6 flex justify-between items-center border-b">
+                <h2 class="text-2xl font-bold">Your Cart</h2>
+                <button id="closeCartBtn" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            </div>
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+                </div>
+            <div class="border-t p-6 bg-gray-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-bold">Total:</span>
+                    <span id="cartTotal" class="text-xl font-bold text-indigo-600">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-md transition">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
